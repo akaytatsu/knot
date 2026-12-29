@@ -1,5 +1,6 @@
 // Knot site: draws the thread down the page and runs the sample screens.
-(() => {
+const start = () => {
+  const t = window.knotLanguage?.t ?? ((text) => text);
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -275,43 +276,49 @@
   /* Replies */
   {
     const root = $("#replies-in-your-voice");
+    // The [placeholder] is highlighted wherever the sentence puts it.
     const drafts = [
-      ["Hi Ana, sure. I’ll send the revised quote by ", "[date]", " with the new delivery terms."],
-      ["Hi Ana, happy to. Should I change only ", "[items]", ", or go over the whole quote again?"],
-      ["Hi Ana, Friday is tight for me. Could I send you the revised quote on ", "[day]", " instead?"],
+      t("Hi Ana, sure. I’ll send the revised quote by [date] with the new delivery terms."),
+      t("Hi Ana, happy to. Should I change only [items], or go over the whole quote again?"),
+      t("Hi Ana, Friday is tight for me. Could I send you the revised quote on [day] instead?"),
     ];
+    const write = (index) => {
+      const text = document.createElement("span");
+      text.className = "swap";
+      const [before, placeholder, after] = drafts[index].split(/(\[[^\]]+\])/);
+      const mark = document.createElement("mark");
+      mark.className = "hl-placeholder";
+      mark.textContent = placeholder;
+      text.append(before, mark, after);
+      $(".hl-draft-body", root).replaceChildren(text);
+    };
     const cards = $$("[data-reply]", root);
     cards.forEach((card, index) =>
       card.addEventListener("click", () => {
         press(cards, card);
         cards.forEach((other) => other.classList.toggle("is-picked", other === card));
-        const text = document.createElement("span");
-        text.className = "swap";
-        const mark = document.createElement("mark");
-        mark.className = "hl-placeholder";
-        mark.textContent = drafts[index][1];
-        text.append(drafts[index][0], mark, drafts[index][2]);
-        $(".hl-draft-body", root).replaceChildren(text);
+        write(index);
       }),
     );
+    write(0);
   }
 
   /* Guided cleanup */
   {
     const root = $("#guided-cleanup");
     const mail = [
-      { initials: "CD", ring: "#2dd4bf", from: "Design Community", address: "digest@example.com", subject: "Weekly digest: 14 new posts", brief: "A list of new forum posts. Nothing in it asks anything of you.", pick: "archive", sure: 85 },
-      { initials: "RS", ring: "#7c5cff", from: "Rafael Souza", address: "rafael@example.com", subject: "Can we move Thursday to 3 pm?", brief: "Rafael wants to push the meeting back and is waiting for your answer.", pick: "reply", sure: 91 },
-      { initials: "EO", ring: "#f59e0b", from: "Exemplo Outlet", address: "deals@example.com", subject: "Last hours: everything must go", brief: "A promotion that ended yesterday.", pick: "delete", sure: 88 },
-      { initials: "FN", ring: "#2dd4bf", from: "Billing", address: "billing@example.com", subject: "Your December invoice is ready", brief: "A paid invoice, for your records. There is nothing to do.", pick: "archive", sure: 79 },
+      { initials: "CD", ring: "#2dd4bf", from: t("Design Community"), address: "digest@example.com", subject: t("Weekly digest: 14 new posts"), brief: t("A list of new forum posts. Nothing in it asks anything of you."), pick: "archive", sure: 85 },
+      { initials: "RS", ring: "#7c5cff", from: t("Rafael Souza"), address: "rafael@example.com", subject: t("Can we move Thursday to 3 pm?"), brief: t("Rafael wants to push the meeting back and is waiting for your answer."), pick: "reply", sure: 91 },
+      { initials: "EO", ring: "#f59e0b", from: t("Exemplo Outlet"), address: "deals@example.com", subject: t("Last hours: everything must go"), brief: t("A promotion that ended yesterday."), pick: "delete", sure: 88 },
+      { initials: "FN", ring: "#2dd4bf", from: t("Billing"), address: "billing@example.com", subject: t("Your December invoice is ready"), brief: t("A paid invoice, for your records. There is nothing to do."), pick: "archive", sure: 79 },
     ];
-    const names = { reply: "Reply", archive: "Archive", delete: "Delete", move: "Move", skip: "Skip" };
+    const names = { reply: t("Reply"), archive: t("Archive"), delete: t("Delete"), move: t("Move"), skip: t("Skip") };
     const said = {
-      reply: "The reply opens, and the next email waits its turn.",
-      archive: "Archived.",
-      delete: "Moved to Trash.",
-      move: "Moved to a folder.",
-      skip: "Skipped. It comes back in a later round.",
+      reply: t("The reply opens, and the next email waits its turn."),
+      archive: t("Archived."),
+      delete: t("Moved to Trash."),
+      move: t("Moved to a folder."),
+      skip: t("Skipped. It comes back in a later round."),
     };
     const away = { reply: ["-40px", "-60px", "-2deg"], archive: ["70px", "-30px", "3deg"], delete: ["0", "70px", "-3deg"], move: ["80px", "20px", "2deg"], skip: ["30px", "0", "1deg"] };
     const card = $(".hl-cleanup-card", root);
@@ -331,15 +338,16 @@
         $(`[data-icon="${item.pick}"]`, root).content.cloneNode(true),
         names[item.pick],
       );
-      $(".hl-cleanup-jev-confidence", card).textContent = `${item.sure}% confident`;
+      $(".hl-cleanup-jev-confidence", card).textContent = t("{n}% confident").replace("{n}", item.sure);
       const position = 4 + (index % 17);
-      $(".hl-cleanup-progress > span", root).textContent = `${position} of 20`;
+      $(".hl-cleanup-progress > span", root).textContent = t("{n} of 20").replace("{n}", position);
       $(".hl-cleanup-bar span", root).style.setProperty("--p", position / 20);
       $$("[data-act]", root).forEach((button) => {
         button.classList.toggle("hl-fake-lit", button.dataset.act === item.pick);
         button.classList.toggle("hl-fake-quiet", button.dataset.act !== item.pick);
       });
     };
+    fill();
     $$("[data-act]", root).forEach((button) =>
       button.addEventListener("click", () => {
         if (busy) return;
@@ -389,8 +397,8 @@
     const status = $(".hl-safe-status", root);
     $("[data-load]", root).addEventListener("click", (event) => {
       const on = $(".hl-safe-images", root).classList.toggle("is-loaded");
-      status.textContent = on ? "Images loaded for this email" : "3 remote images blocked";
-      event.currentTarget.textContent = on ? "Block again" : "Load images";
+      status.textContent = on ? t("Images loaded for this email") : t("3 remote images blocked");
+      event.currentTarget.textContent = on ? t("Block again") : t("Load images");
     });
     link.addEventListener("click", () => {
       confirm.hidden = false;
@@ -401,7 +409,7 @@
     });
     const close = (opened) => {
       confirm.hidden = true;
-      if (opened) status.textContent = "In Knot, the link opens in your browser";
+      if (opened) status.textContent = t("In Knot, the link opens in your browser");
       link.focus();
     };
     $$("[data-close]", confirm).forEach((button) =>
@@ -410,4 +418,7 @@
     confirm.addEventListener("keydown", (event) => event.key === "Escape" && close(false));
     confirm.hidden = true;
   }
-})();
+};
+// The layout is measured, so wait for the page to be in its language.
+if (window.knotLanguage) window.knotLanguage.ready.then(start);
+else start();
