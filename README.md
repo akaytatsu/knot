@@ -31,13 +31,18 @@ version that applies.
 
 ## About this site
 
-Plain HTML and CSS, published with GitHub Pages from the `main` branch.
+Plain HTML, CSS and a little JavaScript, with no build step and no external requests, published with
+GitHub Pages from the `main` branch. The sample screens are built from the app's own Highlights scenes,
+and the page stays readable without JavaScript.
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Homepage |
 | `privacy.html` | Privacy policy |
 | `style.css`, `icon.svg` | Styles and app icon |
+| `site.js` | The thread down the page and the interactive sample screens |
+| `app-*.webp` | Captures of the app running with sample data |
+| `photo-*.webp`, `share.png` | Trail photos (Unsplash License) and the link preview image |
 | `google*.html` | Google site ownership check. Do not remove it, or the verification is lost. |
 
 To preview it locally, run `python3 -m http.server` in this folder and open <http://localhost:8000>.
