@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Knot privacy policy</title>
+    <meta name="description" content="How the Knot email client accesses, uses, stores and shares your data." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="icon.svg" alt="" />Knot</a>
+      <a href="./">Home</a>
+    </header>
+    <main>
+      <h1>Privacy policy</h1>
+      <p>Effective December 29, 2026</p>
+      <p class="lead">
+        Knot is a desktop email client developed by Thiago Freitas. It runs on your computer and
+        connects directly to your email provider. The developer does not receive, store or have
+        access to your email, calendar or credentials.
+      </p>
+
+      <h2>Data Knot accesses</h2>
+      <p>When you connect a Google account, Knot asks for these permissions:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Permission</th><th>What it is used for</th></tr></thead>
+          <tbody>
+            <tr><td><code>https://mail.google.com/</code></td><td>Download, search, read, organize, send and delete your Gmail messages over IMAP and SMTP.</td></tr>
+            <tr><td><code>openid</code>, <code>email</code>, <code>profile</code></td><td>Identify the account and show your name, address and profile picture.</td></tr>
+            <tr><td><code>calendar.events</code>, <code>calendar.calendarlist.readonly</code></td><td>Only if you turn on the calendar: list your calendars, show, create, edit and delete events, and answer invitations.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        For Microsoft accounts, Knot asks for the equivalent mail (IMAP and SMTP), profile and,
+        if you turn it on, calendar permissions. For other providers, it uses the server details and
+        password you enter.
+      </p>
+
+      <h2>How your data is used</h2>
+      <p>
+        Knot uses your data only to provide the features you see in the app: reading, searching,
+        organizing and sending mail, showing your calendar, notifications, and the AI features you
+        configure. It is not used for advertising, is not sold, and is not used by the developer to
+        train AI models. Knot has no telemetry or analytics.
+      </p>
+
+      <h2>Where your data is stored</h2>
+      <ul>
+        <li>Messages, drafts, calendar events and settings are stored in a local database on your computer. This database is not encrypted by Knot, so protect your computer account and consider disk encryption.</li>
+        <li>Passwords, sign-in tokens and AI keys are encrypted (ChaCha20-Poly1305) in the same local database.</li>
+        <li>Connections to mail servers use TLS. The only exception is a mail server running on your own computer.</li>
+      </ul>
+
+      <h2>When data leaves your computer</h2>
+      <p>Apart from your email and calendar provider, data is sent only in these cases:</p>
+      <ul>
+        <li>
+          <strong>AI provider.</strong> AI features work only after you configure a provider, such as
+          OpenAI, Anthropic, Google Gemini or a model on your own computer. Knot then sends that
+          provider the content needed for the result, for example the conversation you ask it to
+          summarize. Most of this happens when you ask. With a provider configured, automatic subject
+          suggestions are on by default and send the text of a new email while you write it. Automatic
+          briefs of important emails and background briefing notes are off by default. You can change
+          all of these in Settings.
+        </li>
+        <li>
+          <strong>Jev (TypeSafe).</strong> An optional service that classifies mail and flags
+          phishing. It needs your own key, and every feature is off until you turn it on. Once on, some
+          features send excerpts of new emails automatically as they arrive.
+        </li>
+        <li>
+          <strong>Device sync.</strong> If you turn it on, Knot writes accounts, credentials and
+          settings to a cloud folder you choose, encrypted with your passphrase. Your mail
+          messages are not copied there, but AI notes and labels derived from them are.
+        </li>
+        <li>
+          <strong>Remote images and links.</strong> Images in emails are blocked until you allow them
+          or trust the sender. Loading one reveals your IP address to the server that hosts it.
+        </li>
+      </ul>
+      <p>
+        By default, Knot masks email addresses, phone numbers and card numbers before sending content
+        to an AI provider or to Jev. Other content is sent as written. These services handle what they
+        receive under their own terms and privacy policies, so choose one whose terms you accept.
+      </p>
+
+      <h2>Google user data and Limited Use</h2>
+      <p>
+        Knot's use and transfer to any other app of information received from Google APIs will adhere
+        to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        including the Limited Use requirements. Google user data is transferred only as described
+        above, to provide features you chose. It is not used to develop, improve or train generalized
+        AI or machine learning models. The developer cannot read it.
+      </p>
+
+      <h2>Keeping and deleting your data</h2>
+      <ul>
+        <li>Local data stays on your computer until you delete it.</li>
+        <li>Removing an account in Settings → Accounts deletes its local mail and credentials from Knot. Mail on your provider's server is not affected.</li>
+        <li>To delete everything, remove Knot and its app data folder. If you used device sync, also delete the <code>AIMail Sync</code> folder.</li>
+        <li>You can withdraw Knot's access at any time in your <a href="https://myaccount.google.com/connections">Google Account</a> or <a href="https://account.microsoft.com/privacy/app-access">Microsoft account</a>.</li>
+      </ul>
+
+      <h2>Changes and contact</h2>
+      <p>
+        If this policy changes, the new version will be posted on this page with a new date. For
+        questions or requests about privacy, write to
+        <a href="mailto:thiagosistemas3@gmail.com">thiagosistemas3@gmail.com</a>.
+      </p>
+    </main>
+    <footer><a href="./">Knot</a></footer>
+  </body>
+</html>

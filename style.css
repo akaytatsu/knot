@@ -1,0 +1,40 @@
+:root {
+  --ink: #141826;
+  --body: #3b4154;
+  --line: #dedacd;
+  --paper: #faf8f2;
+  --link: #7a4b00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f4f1e8;
+    --body: #c3c6d2;
+    --line: #2c3145;
+    --paper: #10131c;
+    --link: #fcd34d;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+header { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; }
+header .brand { display: flex; align-items: center; gap: 0.7rem; font-weight: 650; color: var(--ink); text-decoration: none; }
+header img { width: 36px; height: 36px; border-radius: 9px; }
+main { padding-top: 3rem; padding-bottom: 3rem; }
+h1 { color: var(--ink); font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.15; margin: 0 0 1rem; text-wrap: balance; }
+h2 { color: var(--ink); font-size: 1.25rem; margin: 2.5rem 0 0.5rem; }
+a { color: var(--link); }
+li { margin: 0.4rem 0; }
+strong { color: var(--ink); }
+.lead { font-size: 1.15rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.8rem 0.7rem 0; border-bottom: 1px solid var(--line); }
+th { color: var(--ink); }
+code { font-size: 0.86em; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); padding-top: 1.5rem; padding-bottom: 3rem; font-size: 0.95rem; }
