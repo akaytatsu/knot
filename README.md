@@ -41,9 +41,22 @@ and the page stays readable without JavaScript.
 | `privacy.html` | Privacy policy |
 | `style.css`, `icon.svg` | Styles and app icon |
 | `site.js` | The thread down the page and the interactive sample screens |
+| `i18n.js`, `i18n/*.json` | Language detection and the translations |
+| `check-i18n.mjs` | Checks that every language has every text |
 | `app-*.webp` | Captures of the app running with sample data |
 | `photo-*.webp`, `share.png` | Trail photos (Unsplash License) and the link preview image |
 | `google*.html` | Google site ownership check. Do not remove it, or the verification is lost. |
+
+### Languages
+
+The pages are written in English and translated in the browser to Brazilian Portuguese, Spanish, French,
+German, Russian, Simplified Chinese, Japanese, Hindi, Arabic and Indonesian. The site uses the first
+supported language in the browser's list, or English when there is none. The menu at the top overrides
+that and is remembered; a link can also set it, as in `privacy.html?lang=es`.
+
+Each `i18n/<language>.json` maps an English text to its translation. After changing a text on a page or in
+`site.js`, update its entry in every file and run `node check-i18n.mjs`. A text without a translation is
+shown in English. The English privacy policy is the one that applies.
 
 To preview it locally, run `python3 -m http.server` in this folder and open <http://localhost:8000>.
 
