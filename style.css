@@ -1120,23 +1120,45 @@ button.hl-safe-link { min-height: 44px; overflow-wrap: anywhere; }
 .close small { margin-top: 44px; max-width: 70ch; font-size: 14px; color: var(--faint); }
 
 /* Privacy policy page --------------------------------------------------- */
-.document { max-width: 46rem; margin: 0 auto; padding: 0 24px 72px; }
-.document .top { padding: 26px 0 0; }
-.document main { padding: 64px 0; }
-.document h1 { font-size: clamp(36px, 5vw, 56px); }
-.document h2 { margin: 48px 0 10px; font-size: 24px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; color: var(--text); }
-.document h1 + p { margin: 14px 0 26px; color: var(--muted); }
-.document main > p + p { margin-top: 14px; }
-.document main ul { display: grid; gap: 12px; margin-top: 14px; padding-left: 20px; list-style: disc; }
-.document li::marker { color: var(--accent-hover); }
-.document strong { color: var(--text); }
-.document .lead { font-size: 20px; line-height: 1.5; }
-.document .table-wrap { margin: 18px 0; overflow-x: auto; }
-.document table { width: 100%; border-collapse: collapse; font-size: 16px; }
-.document th, .document td { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-.document th { color: var(--text); }
-.document code { font-size: 0.86em; color: var(--text); overflow-wrap: anywhere; }
-.document footer { padding-top: 24px; border-top: 1px solid var(--border); }
+.top nav [aria-current] { color: var(--text); text-decoration: underline; }
+.policy { --gap: clamp(120px, 18vh, 170px); }
+.policy .opening { height: calc(100svh - 170px); min-height: 560px; max-height: 760px; }
+.policy .opening-text { max-width: min(46%, 600px); }
+.policy .oneliner { max-width: 46ch; }
+.policy .knot-art { bottom: 0; width: min(54%, 92vh, 820px); }
+.policy .knot-art .casing { stroke-width: 20; }
+.lock-body { fill: var(--bg-card); stroke: var(--border-strong); stroke-width: 2; }
+.policy .knot-art .lock-mark path { stroke: none; }
+.policy .knot-art .lock-mark path[fill="#f4f1e8"] { fill: #f4f1e8; }
+.policy .knot-art .lock-mark path[fill="#fcd34d"] { fill: #fcd34d; }
+.policy .knot-art .lock-mark .flap { stroke: #141826; stroke-width: 42; }
+.effective { margin-top: 18px; color: var(--muted); }
+.contents { position: relative; z-index: 1; padding: 0 var(--hl-right) 0 var(--hl-left); margin-top: 56px; }
+.contents ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); }
+.contents a { display: flex; align-items: center; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 16px; line-height: 1.35; font-weight: 600; color: var(--text-soft); text-decoration: none; transition: border-color 140ms var(--ease-out); }
+.contents a:hover { border-top-color: var(--accent-hover); color: var(--text); }
+.policy .stop:first-of-type { margin-top: clamp(96px, 14vh, 130px); }
+.prose { display: grid; gap: 18px; }
+.policy .plain p, .ruled li { max-width: 66ch; text-wrap: pretty; }
+.policy .plain .key { font-size: clamp(19px, 1.5vw, 22px); font-weight: 600; line-height: 1.45; letter-spacing: -0.008em; color: var(--text); }
+.policy .plain > .prose, .policy .plain > .ruled, .policy .plain > .lead { margin-top: 8px; }
+.ruled li { max-width: none; padding: 20px 0; border-top: 1px solid var(--border); }
+.ruled li:last-child { padding-bottom: 0; }
+.policy code { font: 0.9em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--text); overflow-wrap: anywhere; }
+.policy table { width: 100%; border-collapse: collapse; }
+.policy th { padding: 0 0 12px; font-size: 15px; font-weight: 600; text-align: left; color: var(--muted); }
+.policy td { padding: 18px 0; border-top: 1px solid var(--border); vertical-align: top; }
+.policy tr > :first-child { width: 46%; padding-right: 28px; }
+.exits { --out: clamp(48px, 8vw, 120px); grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: 16px; border-left: 2px solid var(--border-strong); }
+.exits li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 8px; padding: 30px 0; }
+.exits li:first-child { padding-top: 8px; }
+.exits li:last-child { padding-bottom: 8px; }
+.exits h3::before { content: ""; position: absolute; top: 0.6em; left: 0; width: var(--out); border-top: 3px dashed var(--accent); }
+.exits h3 { position: relative; padding-left: calc(var(--out) + 24px); font-size: 21px; font-weight: 650; letter-spacing: -0.012em; line-height: 1.3; color: var(--text); }
+.masking { grid-column: 2; }
+.policy .close p a { overflow-wrap: anywhere; }
+.back { position: relative; padding: 0 var(--hl-left) 56px; text-align: center; font-size: 15px; }
+.back a { display: inline-block; padding: 10px 0; }
 
 /* Narrow --------------------------------------------------------------- */
 @media (max-width: 980px) {
@@ -1163,6 +1185,16 @@ button.hl-safe-link { min-height: 44px; overflow-wrap: anywhere; }
   .flow ul { margin-left: 28px; padding-top: 8px; }
   .flow li { grid-template-columns: 44px minmax(0, 1fr); gap: 0 16px; padding: 12px 0; }
   .flow li > :last-child { grid-column: 2; }
+  .policy .opening { height: auto; min-height: 0; max-height: none; }
+  .policy .opening-text { max-width: 620px; }
+  .policy .knot-art { width: min(88%, 460px); }
+  .contents ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .policy .plain { gap: 22px; }
+  .policy .hl-headline { max-width: 20ch; }
+  .exits { --out: 32px; row-gap: 0; }
+  .exits h3 { padding-left: 48px; }
+  .exits li > :last-child { padding-left: 48px; }
+  .masking { grid-column: 1; }
 }
 @media (max-width: 620px) {
   .top { flex-wrap: wrap; gap: 4px 20px; }
@@ -1194,6 +1226,13 @@ button.hl-safe-link { min-height: 44px; overflow-wrap: anywhere; }
   .app-frame { margin-right: calc(-1 * var(--hl-right)); border-right: 0; border-radius: 12px 0 0 12px; aspect-ratio: 4 / 5; }
   .app-frame img { width: auto; max-width: none; height: 100%; }
   .area dl { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .contents ul { grid-template-columns: minmax(0, 1fr); }
+  .contents a { min-height: 48px; }
+  .policy thead { position: absolute; clip-path: inset(50%); }
+  .policy tr { display: block; padding: 16px 0; border-top: 1px solid var(--border); }
+  .policy thead tr { padding: 0; border: 0; }
+  .policy td { display: block; padding: 0; border: 0; }
+  .policy tr > :first-child { width: auto; padding: 0 0 6px; }
 }
 
 /* Motion: the opening ties itself once; each scene plays once. ---------- */
@@ -1223,3 +1262,19 @@ button.hl-safe-link { min-height: 44px; overflow-wrap: anywhere; }
 @keyframes hl-rise { from { transform: translateY(26px); } }
 @keyframes hl-in { from { transform: translateX(-28px); } }
 @keyframes hl-pop { from { opacity: 0; scale: 0.9; } }
+
+/* A policy gets printed and saved: plain ink, no artwork. */
+@media print {
+  .policy { --text: #000; --text-soft: #222; --muted: #444; --border: #bbb; --border-strong: #888; --accent: #666; --accent-hover: #000; background: #fff; font-size: 11pt; }
+  html:has(.policy) { background: #fff; color-scheme: light; }
+  .policy :is(.thread, .knot-art, .contents, .top nav, .skip, .back, .close > img) { display: none; }
+  .policy .opening { height: auto; min-height: 0; padding-top: 20px; }
+  .policy .opening-text { max-width: none; }
+  .policy h1 { font-size: 30pt; }
+  .policy .stop, .policy .stop:first-of-type, .policy .close { margin-top: 28px; }
+  .policy .plain { display: block; }
+  .policy .close { justify-items: start; padding: 0 var(--hl-right) 0 var(--hl-left); text-align: left; }
+  .policy .close h2 { margin: 0; font-size: 17pt; }
+  .policy .hl-headline { max-width: none; margin-bottom: 10px; font-size: 17pt; break-after: avoid; }
+  .policy :is(.exits li, .ruled li, tr) { break-inside: avoid; }
+}

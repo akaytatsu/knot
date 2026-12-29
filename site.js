@@ -225,6 +225,9 @@
   const press = (buttons, chosen) =>
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(button === chosen)));
 
+  // Everything below drives the homepage's sample screens; the policy page has none.
+  if (!$("#smart-inbox")) return;
+
   /* Smart Inbox */
   {
     const root = $("#smart-inbox");
