@@ -1,7 +1,7 @@
 // Checks the translations: node check-i18n.mjs. Add --list to print the English texts as JSON.
 import { readdirSync, readFileSync } from "node:fs";
 
-const read = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
+const read = (name) => readFileSync(new URL(`public/${name}`, import.meta.url), "utf8");
 const decode = (text) =>
   text.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const clean = (text) => text.replace(/\s+/g, " ").trim();
@@ -33,7 +33,7 @@ if (process.argv.includes("--list")) {
 
 const tags = (text) => (text.match(/<[^>]+>/g) ?? []).sort().join();
 const problems = [];
-const files = readdirSync(new URL("i18n/", import.meta.url)).filter((name) => name.endsWith(".json"));
+const files = readdirSync(new URL("public/i18n/", import.meta.url)).filter((name) => name.endsWith(".json"));
 const listed = [...read("i18n.js").matchAll(/^ {4}"?([\w-]+)"?: "[^"]+",$/gm)].map(([, code]) => code).filter((code) => code !== "en");
 for (const code of listed) if (!files.includes(`${code}.json`)) problems.push(`${code}: no file`);
 for (const file of files) {

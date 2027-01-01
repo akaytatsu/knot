@@ -17,7 +17,7 @@
   "A sample email with blocked images and a link that asks first": "Пример письма с заблокированными картинками и ссылкой, которая сначала спрашивает",
   "Link confirmation": "Подтверждение ссылки",
   "Where Knot sends data": "Куда Knot отправляет данные",
-  "The <a href=\"privacy.html\">privacy policy</a> explains the details, including what is sent when you use AI features.": "В <a href=\"privacy.html\">политике конфиденциальности</a> всё описано подробно, в том числе что отправляется при использовании функций ИИ.",
+  "The <a href=\"privacy\">privacy policy</a> explains the details, including what is sent when you use AI features.": "В <a href=\"privacy\">политике конфиденциальности</a> всё описано подробно, в том числе что отправляется при использовании функций ИИ.",
   "Skip to content": "Перейти к содержимому",
   "Features": "Возможности",
   "Google access": "Доступ к Google",

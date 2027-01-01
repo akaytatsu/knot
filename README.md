@@ -1,4 +1,4 @@
-<p align="center"><img src="icon.svg" alt="Knot icon" width="96" height="96"></p>
+<p align="center"><img src="public/icon.svg" alt="Knot icon" width="96" height="96"></p>
 
 # Knot
 
@@ -9,8 +9,8 @@ This repository holds Knot's public website. The app's source code is not publis
 
 ## Links
 
-- **Homepage:** <https://akaytatsu.github.io/knot/>
-- **Privacy policy:** <https://akaytatsu.github.io/knot/privacy.html>
+- **Homepage:** <https://knotmail.app/>
+- **Privacy policy:** <https://knotmail.app/privacy>
 
 ## What Knot does
 
@@ -26,39 +26,44 @@ This repository holds Knot's public website. The app's source code is not publis
 - Messages are stored on your computer. Passwords and sign-in tokens are encrypted there.
 - If you set up an AI provider, Knot sends it the content needed for the features you use.
 
-The [privacy policy](https://akaytatsu.github.io/knot/privacy.html) has the full details and is the
+The [privacy policy](https://knotmail.app/privacy) has the full details and is the
 version that applies.
 
 ## About this site
 
-Plain HTML, CSS and a little JavaScript, with no build step and no external requests, published with
-GitHub Pages from the `main` branch. The sample screens are built from the app's own Highlights scenes,
+Plain HTML, CSS and a little JavaScript, with no build step and no external requests, served by
+Cloudflare at <https://knotmail.app/>. The sample screens are built from the app's own Highlights scenes,
 and the page stays readable without JavaScript.
+
+Only the files in `public/` are published. Every push to `main` deploys them, as set in `wrangler.jsonc`.
+The `gh-pages` branch holds the site's former address, `akaytatsu.github.io/knot`.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Homepage |
-| `privacy.html` | Privacy policy |
-| `style.css`, `icon.svg` | Styles and app icon |
-| `site.js` | The thread down the page and the interactive sample screens |
-| `i18n.js`, `i18n/*.json` | Language detection and the translations |
+| `public/index.html` | Homepage |
+| `public/privacy.html` | Privacy policy |
+| `public/style.css`, `public/icon.svg` | Styles and app icon |
+| `public/site.js` | The thread down the page and the interactive sample screens |
+| `public/i18n.js`, `public/i18n/*.json` | Language detection and the translations |
 | `check-i18n.mjs` | Checks that every language has every text |
-| `app-*.webp` | Captures of the app running with sample data |
-| `photo-*.webp`, `share.png` | Trail photos (Unsplash License) and the link preview image |
-| `google*.html` | Google site ownership check. Do not remove it, or the verification is lost. |
+| `public/app-*.webp` | Captures of the app running with sample data |
+| `public/photo-*.webp`, `public/share.png` | Trail photos (Unsplash License) and the link preview image |
+| `public/.well-known/` | Lets Microsoft confirm that Knot's app owns this domain |
+| `public/_headers` | Security headers sent with every page |
+| `wrangler.jsonc` | Cloudflare settings |
 
 ### Languages
 
 The pages are written in English and translated in the browser to Brazilian Portuguese, Spanish, French,
 German, Russian, Simplified Chinese, Japanese, Hindi, Arabic and Indonesian. The site uses the first
 supported language in the browser's list, or English when there is none. The menu at the top overrides
-that and is remembered; a link can also set it, as in `privacy.html?lang=es`.
+that and is remembered; a link can also set it, as in `/privacy?lang=es`.
 
-Each `i18n/<language>.json` maps an English text to its translation. After changing a text on a page or in
+Each `public/i18n/<language>.json` maps an English text to its translation. After changing a text on a page or in
 `site.js`, update its entry in every file and run `node check-i18n.mjs`. A text without a translation is
 shown in English. The English privacy policy is the one that applies.
 
-To preview it locally, run `python3 -m http.server` in this folder and open <http://localhost:8000>.
+To preview it locally, run `npx wrangler dev` in this folder and open <http://localhost:8787>.
 
 ## Contact
 
