@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "knot-site",
+  "compatibility_date": "2026-12-01",
+  // Static files only: there is no Worker script, so requests are free and unlimited.
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "knotmail.app", "custom_domain": true }],
+  // Cloudflare's firewall rules belong to the domain. Any other address would skip them.
+  "workers_dev": false,
+  "preview_urls": false
+}

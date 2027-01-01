@@ -1,0 +1,3 @@
+# Image origin notes stay in the repository only.
+*.webp.json
+.DS_Store

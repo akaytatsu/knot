@@ -17,7 +17,7 @@
   "A sample email with blocked images and a link that asks first": "一封示例邮件，图片已被拦截，链接会先询问",
   "Link confirmation": "链接确认",
   "Where Knot sends data": "Knot 向哪里发送数据",
-  "The <a href=\"privacy.html\">privacy policy</a> explains the details, including what is sent when you use AI features.": "<a href=\"privacy.html\">隐私政策</a>详细说明了相关情况，包括使用 AI 功能时会发送哪些内容。",
+  "The <a href=\"privacy\">privacy policy</a> explains the details, including what is sent when you use AI features.": "<a href=\"privacy\">隐私政策</a>详细说明了相关情况，包括使用 AI 功能时会发送哪些内容。",
   "Skip to content": "跳到正文",
   "Features": "功能",
   "Google access": "Google 访问权限",

@@ -17,7 +17,7 @@
   "A sample email with blocked images and a link that asks first": "画像がブロックされ、リンクを開く前に確認が出るサンプルメール",
   "Link confirmation": "リンクの確認",
   "Where Knot sends data": "Knot がデータを送信する先",
-  "The <a href=\"privacy.html\">privacy policy</a> explains the details, including what is sent when you use AI features.": "<a href=\"privacy.html\">プライバシーポリシー</a>に詳細を記載しています。AI機能を使ったときに送信される内容も含まれます。",
+  "The <a href=\"privacy\">privacy policy</a> explains the details, including what is sent when you use AI features.": "<a href=\"privacy\">プライバシーポリシー</a>に詳細を記載しています。AI機能を使ったときに送信される内容も含まれます。",
   "Skip to content": "本文へスキップ",
   "Features": "機能",
   "Google access": "Google へのアクセス",

@@ -17,7 +17,7 @@
   "A sample email with blocked images and a link that asks first": "Eine Beispiel-E-Mail mit blockierten Bildern und einem Link, der erst nachfragt",
   "Link confirmation": "Link bestätigen",
   "Where Knot sends data": "Wohin Knot Daten sendet",
-  "The <a href=\"privacy.html\">privacy policy</a> explains the details, including what is sent when you use AI features.": "Die <a href=\"privacy.html\">Datenschutzerklärung</a> erklärt die Einzelheiten, auch was bei der Nutzung von KI-Funktionen gesendet wird.",
+  "The <a href=\"privacy\">privacy policy</a> explains the details, including what is sent when you use AI features.": "Die <a href=\"privacy\">Datenschutzerklärung</a> erklärt die Einzelheiten, auch was bei der Nutzung von KI-Funktionen gesendet wird.",
   "Skip to content": "Zum Inhalt springen",
   "Features": "Funktionen",
   "Google access": "Google-Zugriff",

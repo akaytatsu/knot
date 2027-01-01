@@ -17,7 +17,7 @@
   "A sample email with blocked images and a link that asks first": "رسالة نموذجية صورها محجوبة وفيها رابط يسأل أولًا",
   "Link confirmation": "تأكيد الرابط",
   "Where Knot sends data": "إلى أين يرسل Knot البيانات",
-  "The <a href=\"privacy.html\">privacy policy</a> explains the details, including what is sent when you use AI features.": "توضح <a href=\"privacy.html\">سياسة الخصوصية</a> التفاصيل، ومنها ما يُرسل عند استخدام ميزات الذكاء الاصطناعي.",
+  "The <a href=\"privacy\">privacy policy</a> explains the details, including what is sent when you use AI features.": "توضح <a href=\"privacy\">سياسة الخصوصية</a> التفاصيل، ومنها ما يُرسل عند استخدام ميزات الذكاء الاصطناعي.",
   "Skip to content": "انتقل إلى المحتوى",
   "Features": "الميزات",
   "Google access": "الوصول إلى Google",
