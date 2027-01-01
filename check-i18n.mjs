@@ -14,7 +14,7 @@ const wanted = (text) => /\p{L}{2}/u.test(text) && !SAME.has(text) && !/^\S+[@.]
 
 const found = new Set();
 const add = (text) => wanted(clean(text)) && found.add(clean(text));
-for (const page of ["index.html", "privacy.html"]) {
+for (const page of ["index.html", "privacy.html", "terms.html"]) {
   let html = read(page).replace(/<!--[\s\S]*?-->/g, "").replace(/<(svg|script|template)\b[\s\S]*?<\/\1>/g, "");
   add(decode(html.match(/<title>(.*?)<\/title>/)[1]));
   add(decode(html.match(/<meta name="description" content="(.*?)"/)[1]));
