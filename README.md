@@ -11,6 +11,7 @@ This repository holds Knot's public website. The app's source code is not publis
 
 - **Homepage:** <https://knotmail.app/>
 - **Privacy policy:** <https://knotmail.app/privacy>
+- **Terms of Service:** <https://knotmail.app/terms>
 
 ## What Knot does
 
@@ -42,6 +43,7 @@ The `gh-pages` branch holds the site's former address, `akaytatsu.github.io/knot
 | --- | --- |
 | `public/index.html` | Homepage |
 | `public/privacy.html` | Privacy policy |
+| `public/terms.html` | Terms of Service |
 | `public/style.css`, `public/icon.svg` | Styles and app icon |
 | `public/site.js` | The thread down the page and the interactive sample screens |
 | `public/i18n.js`, `public/i18n/*.json` | Language detection and the translations |
@@ -51,6 +53,7 @@ The `gh-pages` branch holds the site's former address, `akaytatsu.github.io/knot
 | `public/.well-known/` | Lets Microsoft confirm that Knot's app owns this domain |
 | `public/_headers` | Security headers sent with every page |
 | `wrangler.jsonc` | Cloudflare settings |
+| `brand/` | App icon as PNG for Google's (120 px) and Microsoft's (215 px) consent screens |
 
 ### Languages
 
@@ -61,7 +64,7 @@ that and is remembered; a link can also set it, as in `/privacy?lang=es`.
 
 Each `public/i18n/<language>.json` maps an English text to its translation. After changing a text on a page or in
 `site.js`, update its entry in every file and run `node check-i18n.mjs`. A text without a translation is
-shown in English. The English privacy policy is the one that applies.
+shown in English. The English privacy policy and Terms of Service are the ones that apply.
 
 To preview it locally, run `npx wrangler dev` in this folder and open <http://localhost:8787>.
 
